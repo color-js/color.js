@@ -23,7 +23,7 @@
 // SOFTWARE.
 import ColorSpace from "../ColorSpace.js";
 import RGBColorSpace from "../RGBColorSpace.js";
-import HSL from "./hsl.js";
+import HSV from "./hsv.js";
 import Oklab from "./oklab.js";
 import { spow, multiply_v3_m3x3 } from "../util.js";
 import { constrain } from "../angles.js";
@@ -203,14 +203,22 @@ Okhsv.rgbGamut = new RGBColorSpace({
 	cssId: "--okhsv-prism",
 	name: "Okhsv Prism",
 	base: Okhsv,
-	fromBase (hsl) {
-		return HSL.toBase([hsl[0], hsl[1] * 100, hsl[2] * 100]);
+	fromBase (hsv) {
+		let [h, s, v] = hsv;
+
+		// Far outside the gamut, Okhsv saturation diverges and is negative past that point.
+		// HSV reads a negative saturation as the opposite hue, so use a very high one instead.
+		if (s < 0) {
+			s = 1e6;
+		}
+
+		return HSV.toBase([h, s * 100, v * 100]);
 	},
 	toBase (rgb) {
-		const hsl = HSL.fromBase(rgb);
-		hsl[1] /= 100;
-		hsl[2] /= 100;
-		return hsl;
+		const hsv = HSV.fromBase(rgb);
+		hsv[1] /= 100;
+		hsv[2] /= 100;
+		return hsv;
 	},
 });
 
