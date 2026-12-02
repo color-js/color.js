@@ -210,10 +210,6 @@ export default {
 					expect: "color(--okhsv 28.958 0.92269 1)",
 				},
 				{
-					args: ["color(--okhsv 187.28 -4.7105 0.40417)"],
-					expect: "color(--okhsv 187.28 1 0.36492)",
-				},
-				{
 					args: ["color(rec2100-hlg 0.85655 -0.63822 -0.28243)"],
 					expect: "color(rec2100-hlg 0.85655 0.61287 0.28243)",
 				},

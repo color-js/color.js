@@ -204,15 +204,7 @@ Okhsv.rgbGamut = new RGBColorSpace({
 	name: "Okhsv Prism",
 	base: Okhsv,
 	fromBase (hsv) {
-		let [h, s, v] = hsv;
-
-		// Far outside the gamut, Okhsv saturation diverges and is negative past that point.
-		// HSV reads a negative saturation as the opposite hue, so use a very high one instead.
-		if (s < 0) {
-			s = 1e6;
-		}
-
-		return HSV.toBase([h, s * 100, v * 100]);
+		return HSV.toBase([hsv[0], hsv[1] * 100, hsv[2] * 100]);
 	},
 	toBase (rgb) {
 		const hsv = HSV.fromBase(rgb);
