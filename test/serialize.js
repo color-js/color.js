@@ -165,6 +165,30 @@ const tests = {
 			],
 		},
 		{
+			name: "Precision",
+			tests: [
+				{
+					args: [
+						"oklab",
+						[0.123456789, 0.0123456789, -0.0123456789],
+						0.123456789,
+						{ precision: 3 },
+					],
+					expect: "oklab(12.3% 0.012 -0.012 / 0.123)",
+				},
+				{
+					name: "null skips rounding",
+					args: [
+						"oklab",
+						[0.123456789, 0.0123456789, -0.0123456789],
+						0.123456789,
+						{ precision: null },
+					],
+					expect: "oklab(12.3456789% 0.0123456789 -0.0123456789 / 0.123456789)",
+				},
+			],
+		},
+		{
 			name: "Values outside of range or refRange",
 			tests: [
 				{
