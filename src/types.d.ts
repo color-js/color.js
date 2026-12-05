@@ -142,8 +142,8 @@ export interface RGBOptions extends SpaceOptions {
 
 // serialize.js
 export interface SerializeOptions {
-	/** Significant digits */
-	precision?: number | undefined;
+	/** Significant digits, or `null` to skip rounding */
+	precision?: number | null | undefined;
 	/**
 	 * Output format id.
 	 * Defaults to the parsed format if available (and can serialize),
