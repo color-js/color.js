@@ -26,7 +26,7 @@ export function type (o) {
 
 /**
  * @param {number} n
- * @param {{ precision?: number | undefined, unit?: string | undefined }} options
+ * @param {{ precision?: number | null | undefined, unit?: string | undefined }} options
  * @returns {string}
  */
 export function serializeNumber (n, { precision = 16, unit }) {
@@ -34,7 +34,9 @@ export function serializeNumber (n, { precision = 16, unit }) {
 		return "none";
 	}
 
-	n = +toPrecision(n, precision);
+	if (precision !== null) {
+		n = +toPrecision(n, precision);
+	}
 
 	return n + (unit ?? "");
 }
