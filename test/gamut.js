@@ -471,5 +471,29 @@ export default {
 				},
 			],
 		},
+		{
+			name: "Maintains alpha, HCT tonal palette white and black",
+			data: { toSpace: "srgb", method: "hct-tonal", convertAfter: true, checkAlpha: true },
+			tests: [
+				{
+					args: ["color(--hct 282.762176394358 87.22803916105873 100 / 0.5)"],
+					expect: "rgb(100% 100% 100% / 0.5)",
+				},
+				{
+					args: ["color(--hct 282.762176394358 87.22803916105873 -5 / 0.5)"],
+					expect: "rgb(0% 0% 0% / 0.5)",
+				},
+				{
+					name: "Maps the color it is passed",
+					run (colorStr) {
+						let color = new Color(colorStr);
+						color.toGamut({ space: "srgb", method: "hct-tonal" });
+						return color.to("srgb");
+					},
+					args: ["color(--hct 282.762176394358 87.22803916105873 100 / 0.5)"],
+					expect: "rgb(100% 100% 100% / 0.5)",
+				},
+			],
+		},
 	],
 };

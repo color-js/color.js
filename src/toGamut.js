@@ -135,10 +135,14 @@ export default function toGamut (
 						channel = 0;
 					}
 					if (channel >= blackWhiteClamp.max) {
-						return to({ space: "xyz-d65", coords: WHITES["D65"] }, color.space);
+						let white = to({ space: "xyz-d65", coords: WHITES["D65"] }, color.space);
+						color.coords = white.coords;
+						return /** @type {PlainColorObject} */ (color);
 					}
 					else if (channel <= blackWhiteClamp.min) {
-						return to({ space: "xyz-d65", coords: [0, 0, 0] }, color.space);
+						let black = to({ space: "xyz-d65", coords: [0, 0, 0] }, color.space);
+						color.coords = black.coords;
+						return /** @type {PlainColorObject} */ (color);
 					}
 				}
 
