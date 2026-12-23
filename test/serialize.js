@@ -212,6 +212,31 @@ const tests = {
 				},
 			],
 		},
+		{
+			name: "Precision (significant digits)",
+			tests: [
+				{
+					name: "Small coords keep significant digits",
+					args: ["xyz-d65", [0.00021809807, 0.00026089762, 0.00061320315]],
+					expect: "color(xyz-d65 0.0002181 0.0002609 0.0006132)",
+				},
+				{
+					name: "Small coords with low precision do not round to 0",
+					args: ["xyz-d65", [0.00021809807, 0.00026089762, 0.00061320315], 1, { precision: 3 }],
+					expect: "color(xyz-d65 0.000218 0.000261 0.000613)",
+				},
+				{
+					name: "Small alpha does not round to 0",
+					args: ["srgb", [1, 0, 0], 0.04, { precision: 1 }],
+					expect: "rgb(100% 0% 0% / 0.04)",
+				},
+				{
+					name: "Large values still round to significant digits",
+					args: ["lch", [65.4321, 123.456, 271.828], 1, { precision: 3 }],
+					expect: "lch(65.4% 123 272)",
+				},
+			],
+		},
 	],
 };
 
