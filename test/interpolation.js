@@ -263,5 +263,20 @@ export default {
 				},
 			],
 		},
+		{
+			name: "steps() of an existing range",
+			run (...args) {
+				let r = Color.range("black", "white", { space: "srgb" });
+				return Color.steps(r, ...args).map(color => color.coords[0]);
+			},
+			check: check.deep(),
+			tests: [
+				{
+					name: "Options can be omitted",
+					args: [],
+					expect: [0, 1],
+				},
+			],
+		},
 	],
 };

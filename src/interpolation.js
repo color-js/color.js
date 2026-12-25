@@ -67,7 +67,7 @@ export function steps (c1, c2, options = {}) {
 
 	if (isRange(c1)) {
 		// Tweaking existing range
-		[colorRange, options] = [c1, c2];
+		[colorRange, options = {}] = [c1, c2];
 		[c1, c2] = colorRange.rangeArgs.colors;
 	}
 
