@@ -35,7 +35,7 @@ export function adjust (arc, angles) {
 	}
 
 	if (arc === "raw") {
-		return angles;
+		return [a1, a2];
 	}
 
 	a1 = constrain(a1);
