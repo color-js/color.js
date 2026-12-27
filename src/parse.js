@@ -178,8 +178,9 @@ export const units = {
 };
 
 export const regex = {
-	// Need to list calc(NaN) explicitly as otherwise its ending paren would terminate the function call
-	function: /^([a-z]+)\(((?:calc\(NaN\)|.)+?)\)$/i,
+	// The $ anchor means only the last paren ends the function call, so nested parens, e.g. calc(NaN), just work.
+	// Do not list them as alternatives to `.`: matching the same text in two ways causes exponential backtracking.
+	function: /^([a-z]+)\((.+)\)$/i,
 	number: /^([-+]?(?:[0-9]*\.)?[0-9]+(e[-+]?[0-9]+)?)$/i,
 	unitValue: RegExp(`(${Object.keys(units).join("|")})$`),
 

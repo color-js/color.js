@@ -58,6 +58,33 @@ const tests = {
 					arg: "lch(calc(NaN) 10 50)",
 					expect: { spaceId: "lch", coords: [NaN, 10, 50], alpha: 1 },
 				},
+				{
+					name: "calc(NaN) as the last argument",
+					arg: "lch(50 10 calc(NaN))",
+					expect: { spaceId: "lch", coords: [50, 10, NaN], alpha: 1 },
+				},
+				{
+					name: "Multiple calc(NaN) arguments",
+					arg: "lch(calc(NaN) calc(NaN) calc(NaN) / 0.5)",
+					expect: { spaceId: "lch", coords: [NaN, NaN, NaN], alpha: 0.5 },
+				},
+				{
+					name: "Repeated calc(NaN) without a closing paren is rejected in linear time",
+					// With exponential backtracking, each repetition doubles the time.
+					// 26 is enough to far exceed maxTime, without hanging the test suite.
+					arg: `rgb(${"calc(NaN)".repeat(26)}x`,
+					run (str) {
+						// `maxTime` is ignored if `throws` is used, so catch the error here
+						try {
+							parse(str);
+						}
+						catch (e) {
+							return e.name;
+						}
+					},
+					expect: "TypeError",
+					maxTime: 100,
+				},
 			],
 		},
 		{
