@@ -289,6 +289,32 @@ const tests = {
 			],
 		},
 		{
+			name: "rec2100hlg to linear and back",
+			data: {
+				toSpace: "rec2100-linear",
+			},
+			tests: [
+				{
+					args: "color(rec2100-hlg 0.38 0.5 0.75)",
+					expect: [0.18167, 0.31453, 1],
+				},
+				{
+					args: ["color(rec2100-linear 0.18167 0.31453 1)", "rec2100hlg"],
+					expect: [0.38, 0.5, 0.75],
+				},
+				{
+					name: "Negative components keep their sign",
+					args: "color(rec2100-hlg -0.28243 0.3 -0.7)",
+					expect: [-0.10035, 0.11323, -0.61647],
+				},
+				{
+					name: "Negative components keep their sign on the way back",
+					args: ["color(rec2100-linear -0.10035 0.11323 -0.61647)", "rec2100hlg"],
+					expect: [-0.28243, 0.3, -0.7],
+				},
+			],
+		},
+		{
 			name: "Jzazbz",
 			description: "Conversions to Absolute D65 XYZ tested against published Matlab code.",
 			data: {

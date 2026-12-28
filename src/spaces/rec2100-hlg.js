@@ -25,7 +25,7 @@ export default new RGBColorSpace({
 			// 6.3 The hybrid log-gamma electro-optical transfer function (EOTF)
 			// Then scale by 3 so media white is 1.0
 			if (val <= 0.5) {
-				return (val ** 2 / 3) * scale;
+				return (spow(val, 2) / 3) * scale;
 			}
 			return ((Math.exp((val - c) / a) + b) / 12) * scale;
 		});

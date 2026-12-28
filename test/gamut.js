@@ -203,7 +203,7 @@ export default {
 				},
 				{
 					args: ["color(rec2100-hlg 0.85655 -0.63822 -0.28243)"],
-					expect: "color(rec2100-hlg 0.85655 0.61287 0.28243)",
+					expect: "color(rec2100-hlg 0.64172 0.18225 0)",
 				},
 			],
 		},
