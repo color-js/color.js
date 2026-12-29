@@ -434,6 +434,16 @@ const tests = {
 					],
 					expect: [0, 0, 1],
 				},
+				{
+					name: "Negative LMS to ICtCp",
+					args: "oklch(0.32 0.1 66)",
+					expect: [0.263406593916, -0.489886059309, 0.151700012948],
+				},
+				{
+					name: "ICtCp with negative LMS back to OKLCh",
+					args: ["ictcp(0.263406593916 -0.489886059309 0.151700012948)", "oklch"],
+					expect: [0.32, 0.1, 66],
+				},
 			],
 		},
 		{
