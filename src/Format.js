@@ -84,7 +84,7 @@ export default class Format {
 
 	/**
 	 * @param {Coords} coords
-	 * @param {number} precision
+	 * @param {number | null} precision
 	 * @param {Type[]} types
 	 */
 	serializeCoords (coords, precision, types) {

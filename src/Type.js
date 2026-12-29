@@ -87,7 +87,7 @@ export default class Type {
 	/**
 	 * Serialize a number from the internal representation to a string
 	 * @param {number} number
-	 * @param {number} [precision]
+	 * @param {number | null} [precision]
 	 */
 	serialize (number, precision) {
 		let toRange = this.type === "<percentage>" ? this.percentageRange(100) : this.computedRange;
