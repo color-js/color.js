@@ -297,6 +297,14 @@ const tests = {
 					expect: { spaceId: "p3-linear", coords: [0, 1, 0.5], alpha: 1 },
 				},
 				{
+					args: "color(--lab-d65 50 10 20)",
+					expect: { spaceId: "lab-d65", coords: [50, 10, 20], alpha: 1 },
+				},
+				{
+					args: "color(--lab-d65 50% 100% -100%)",
+					expect: { spaceId: "lab-d65", coords: [50, 125, -125], alpha: 1 },
+				},
+				{
 					args: "color(--display-p3-linear 0% 100% 50%)",
 					expect: { spaceId: "p3-linear", coords: [0, 1, 0.5], alpha: 1 },
 				},
