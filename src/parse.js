@@ -190,7 +190,7 @@ export const regex = {
 /**
  * Parse a single function argument
  * @param {string} rawArg
- * @returns {{value: number, meta: ArgumentMeta}}
+ * @returns {{value: string | number | null, meta: ArgumentMeta}}
  */
 export function parseArgument (rawArg) {
 	/** @type {Partial<ArgumentMeta>} */
@@ -224,7 +224,7 @@ export function parseArgument (rawArg) {
 		meta.type = "<ident>";
 	}
 
-	return { value: /** @type {number} */ (value), meta: /** @type {ArgumentMeta} */ (meta) };
+	return { value, meta: /** @type {ArgumentMeta} */ (meta) };
 }
 
 /**

@@ -78,3 +78,8 @@ space.from(space, [1, 2, 3]); // $ExpectType Coords
 space.from("srgb", [1, 2, 3]); // $ExpectType Coords
 
 space.equals(space); // $ExpectType boolean
+
+space.path; // $ExpectType ColorSpace[]
+space.hueId; // $ExpectType string | null
+space.hueIndex; // $ExpectType number
+space.getFormat("foo"); // $ExpectType Format | null | undefined

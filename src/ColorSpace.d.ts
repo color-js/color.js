@@ -18,7 +18,6 @@ export interface Format {
 	id?: string | undefined;
 	ids?: string[] | undefined;
 	coords?: string[] | undefined;
-	coordGrammar?: (string & { range?: [number, number] })[] | undefined;
 	space?: ColorSpace | undefined;
 	serializeCoords?: ((coords: Coords, precision: number) => [string, string, string]) | undefined;
 	/** Whether to adjust the coordinates to fit in the gamut */
@@ -135,6 +134,10 @@ export default class ColorSpace {
 
 	/** The ID used by CSS, such as `display-p3` or `--cam16-jmh` */
 	get cssId (): string;
+	/** The id of this space's hue coordinate, or `null` if the space is not polar */
+	get hueId (): string | null;
+	/** The index of this space's hue coordinate, or -1 if the space is not polar */
+	get hueIndex (): number;
 	get isPolar (): boolean;
 	get isUnbounded (): boolean;
 
@@ -144,6 +147,8 @@ export default class ColorSpace {
 	base: ColorSpace | null;
 	/** This space's ancestors, ordered closest first (immediate base → root), excluding this space */
 	bases: ColorSpace[];
+	/** This space and its ancestors, ordered from the root to this space */
+	readonly path: ColorSpace[];
 	/** Spaces to try when serializing for display and this space is not natively supported */
 	displaySpaces?: ColorSpace[] | undefined;
 	coords: Record<string, CoordMeta>;
@@ -161,7 +166,7 @@ export default class ColorSpace {
 	from (color: ColorTypes): Coords;
 	from (space: string | ColorSpace, coords: Coords): Coords;
 
-	getFormat (format?: string | Format | FormatClass): FormatClass | null;
+	getFormat (format?: string | Format | FormatClass): FormatClass | null | undefined;
 
 	getMinCoords (): Coords;
 

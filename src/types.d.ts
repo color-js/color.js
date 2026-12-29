@@ -99,14 +99,12 @@ export interface StepsOptions extends RangeOptions {
 export interface ArgumentMeta {
 	/** The raw argument string */
 	raw: string;
-	/** The type of the argument, e.g. "<number>", "<angle>", "<percentage>" */
-	type: string;
+	/** The type of the argument, e.g. "<number>", "<angle>", "<percentage>". Absent for `none` */
+	type?: string | undefined;
 	/** The unit of the argument, if present e.g. "%", "deg" */
-	unit: string;
+	unit?: string | undefined;
 	/** The number value of the argument, for arguments that have a unit */
-	unitless: number;
-	/** Whether the argument is "none" */
-	none: boolean;
+	unitless?: number | undefined;
 }
 
 import FormatClass from "./Format.js";
@@ -115,7 +113,6 @@ import FormatClass from "./Format.js";
 export interface ParseMeta {
 	format?: FormatClass | undefined;
 	formatId?: string;
-	name?: string;
 	types?: (string | undefined)[];
 	commas?: boolean;
 	alphaType?: "<number>" | "<percentage>" | undefined;
@@ -130,7 +127,8 @@ export interface ParseOptions {
 
 export interface ParseFunctionReturn {
 	name: string;
-	args: string[];
+	/** Parsed arguments: numbers, `null` for `none`, or strings for identifiers */
+	args: (string | number | null)[];
 	argMeta: ArgumentMeta[];
 	lastAlpha: boolean;
 	rawName: string;
@@ -162,7 +160,7 @@ export interface SerializeOptions {
 	collapse?: boolean | undefined;
 	/**
 	 * Adjust coordinates to fit in gamut first
-	 * @default false
+	 * @default true
 	 */
 	inGamut?: boolean | undefined;
 	/** Coordinate format to override the default */
@@ -197,13 +195,14 @@ export interface ToGamutOptions {
 	 *
 	 * If `"clip"`, coordinates are just clipped to their reference range.\
 	 * If `"css"`, coordinates are reduced according to the CSS 4 Gamut Mapping Algorithm.\
+	 * If `"raytrace"`, coordinates are reduced according to the CSS Ray Trace Gamut Mapping Algorithm.\
 	 * If in the form `[colorSpaceId].[coordName]`, that coordinate is reduced
 	 * until the color is in gamut. Please note that this may produce nonsensical
 	 * results for certain coordinates (e.g. hue) or infinite loops
 	 * if reducing the coordinate never brings the color in gamut
 	 * @default "css"
 	 */
-	method?: "css" | "clip" | (string & {}) | undefined;
+	method?: "css" | "clip" | "raytrace" | (string & {}) | undefined;
 	/** The color whose space is being mapped to. Defaults to the current space */
 	space?: string | ColorSpace | undefined;
 	deltaEMethod?: Methods | "" | undefined;
