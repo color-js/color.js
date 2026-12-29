@@ -32,7 +32,6 @@ export interface CAT {
 // color.js
 // Since color.js is one of the few files to have a `.d.ts` (due to its complexity),
 // its types are defined in that file and just re-exported here
-import type Color from "./color.js";
 import type { Coords, PlainColorObject } from "./color.js";
 export type * from "./color.js";
 
@@ -50,8 +49,13 @@ export interface DisplayOptions extends SerializeOptions {
 }
 
 // interpolation.js
-export type Range = ((percentage: number) => Color) & {
-	rangeArgs: { colors: [Color, Color]; options: Record<string, any> };
+/**
+ * A function that maps a number to an interpolated color.
+ * The function API returns plain color objects, while the methods on `Color` return `Color` instances.
+ * `rangeArgs.colors` always contains plain color objects.
+ */
+export type Range<C extends PlainColorObject = PlainColorObject> = ((percentage: number) => C) & {
+	rangeArgs: { colors: [PlainColorObject, PlainColorObject]; options: Record<string, any> };
 };
 
 export interface RangeOptions {

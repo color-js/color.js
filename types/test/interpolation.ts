@@ -25,6 +25,18 @@ range("red", "blue", {
 	hue: "raw",
 });
 
+// The function API returns plain objects, not Color instances
+r(0.5); // $ExpectType PlainColorObject
+r.rangeArgs.colors; // $ExpectType [PlainColorObject, PlainColorObject]
+// @ts-expect-error
+r(0.5).to("srgb");
+
+Color.range("red", "blue")(0.5); // $ExpectType Color
+Color.range("red", "blue", { space: "srgb" })(0.5); // $ExpectType Color
+Color.range(r, { hue: "longer" })(0.5); // $ExpectType Color
+Color.range("red", "blue").rangeArgs.colors; // $ExpectType [PlainColorObject, PlainColorObject]
+new Color("red").range("blue", { space: "srgb" })(0.5); // $ExpectType Color
+
 // @ts-expect-error
 mix();
 // @ts-expect-error

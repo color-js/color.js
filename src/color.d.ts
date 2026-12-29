@@ -46,7 +46,8 @@ import deltaEMethods, {
 	deltaEHCT,
 	deltaEHelmlab,
 } from "./deltaE/index.js";
-import { range, Range, MixOptions, StepsOptions } from "./interpolation.js";
+import { MixOptions, RangeOptions, StepsOptions } from "./interpolation.js";
+import type { Range } from "./types.js";
 import { getLuminance } from "./luminance.js";
 import { lighten, darken } from "./variations.js";
 
@@ -276,7 +277,7 @@ declare class Color extends SpaceAccessors implements PlainColorObject {
 	 * for numbers outside that range, the function extrapolates
 	 * (and thus may not return the results you expect)
 	 */
-	range: ToColorPrototype<typeof range>;
+	range (color2: ColorTypes, options?: RangeOptions & Record<string, any>): Range<Color>;
 	/** Get an array of discrete steps */
 	steps (color2: ColorTypes, options?: StepsOptions): Color[];
 
@@ -289,7 +290,12 @@ declare class Color extends SpaceAccessors implements PlainColorObject {
 	 * for numbers outside that range, the function extrapolates
 	 * (and thus may not return the results you expect)
 	 */
-	static range: typeof range;
+	static range (range: Range, options?: RangeOptions): Range<Color>;
+	static range (
+		color1: ColorTypes,
+		color2: ColorTypes,
+		options?: RangeOptions & Record<string, any>,
+	): Range<Color>;
 	/** Get an array of discrete steps */
 	static steps (color1: ColorTypes, color2: ColorTypes, options?: StepsOptions): Color[];
 	static steps (range: Range, options?: StepsOptions): Color[];
