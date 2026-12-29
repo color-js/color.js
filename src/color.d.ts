@@ -8,7 +8,8 @@ import hooks from "./hooks.js";
 import * as util from "./util.js";
 import ColorSpace, { Ref } from "./ColorSpace.js";
 import SpaceAccessors from "./space-coord-accessors.js";
-import { ToGamutOptions, ParseOptions, TryColorOptions } from "./types.js";
+import { ToGamutOptions, TryColorOptions } from "./types.js";
+import { GetAllOptions } from "./getAll.js";
 
 import {
 	to as toFn,
@@ -20,7 +21,6 @@ import {
 	deltas as deltasFn,
 	equals as equalsFn,
 	get,
-	getAll as getAllFn,
 	display,
 } from "./index-fn.js";
 
@@ -108,7 +108,6 @@ export type ToColorNamespace<T extends (...args: any[]) => any> = T extends (
 
 declare namespace Color {
 	// Functions defined using Color.defineFunctions
-	export const getAll: ToColorNamespace<typeof getAllFn>;
 	export const to: ToColorNamespace<typeof toFn>;
 	export const equals: ToColorNamespace<typeof equalsFn>;
 	export const inGamut: ToColorNamespace<typeof inGamutFn>;
@@ -122,6 +121,10 @@ declare namespace Color {
 
 	// Must be manually defined due to overloads
 	// These should always match the signature of the original function
+	// prettier-ignore
+	export function getAll (color: ColorTypes, space?: string | ColorSpace): Coords;
+	// prettier-ignore
+	export function getAll (color: ColorTypes, options?: GetAllOptions): Coords;
 	// prettier-ignore
 	export function set (
 		color: ColorTypes,
@@ -158,8 +161,8 @@ declare class Color extends SpaceAccessors implements PlainColorObject {
 	constructor (space: string | ColorSpace, coords: Coords, alpha?: number | null);
 
 	// These signatures should always be the same as the constructor
-	static get (color: ColorTypes, options?: ParseOptions): Color;
-	static get (space: string | ColorSpace, coords: Coords, alpha: number | null): Color;
+	static get (color: ColorTypes): Color;
+	static get (space: string | ColorSpace, coords: Coords, alpha?: number | null): Color;
 
 	static try (color: ColorTypes, options?: TryColorOptions): Color | null;
 
@@ -182,7 +185,7 @@ declare class Color extends SpaceAccessors implements PlainColorObject {
 	alpha: number;
 	coords: Coords;
 
-	clone (): this;
+	clone (): Color;
 
 	// Copy parameter types from display function, except for the first one
 	display (...args: RemoveFirstElement<Parameters<typeof display>>): string & { color: Color };
@@ -191,7 +194,6 @@ declare class Color extends SpaceAccessors implements PlainColorObject {
 
 	// Functions defined using Color.defineFunctions
 	get: ToColorPrototype<typeof get>;
-	getAll: ToColorPrototype<typeof getAllFn>;
 	to: ToColorPrototype<typeof toFn>;
 	equals: ToColorPrototype<typeof equalsFn>;
 	inGamut: ToColorPrototype<typeof inGamutFn>;
@@ -201,6 +203,8 @@ declare class Color extends SpaceAccessors implements PlainColorObject {
 
 	// Must be manually defined due to overloads
 	// These should always match the signature of the original function
+	getAll (space?: string | ColorSpace): Coords;
+	getAll (options?: GetAllOptions): Coords;
 	set (prop: Ref, value: number | ((coord: number) => number)): Color;
 	set (props: Record<string, number | ((coord: number) => number)>): Color;
 	setAll (coords: Coords, alpha?: number): Color;
