@@ -793,6 +793,34 @@ const tests = {
 			],
 		},
 		{
+			name: "ACEScg to ACEScc",
+			data: {
+				toSpace: "acescc",
+			},
+			tests: [
+				{
+					name: "black",
+					args: "color(--acescg 0 0 0)",
+					expect: [-0.358447, -0.358447, -0.358447],
+				},
+				{
+					name: "very dark, on both sides of 2^-16",
+					args: "color(--acescg 0.00001 0.00002 0.00003)",
+					expect: [-0.335108, -0.316944, -0.302071],
+				},
+				{
+					name: "2^-15, where the purely logarithmic segment starts",
+					args: "color(--acescg 0.000030517578125 0.000030517578125 0.000030517578125)",
+					expect: [-0.30137, -0.30137, -0.30137],
+				},
+				{
+					name: "18% middle grey",
+					args: "color(--acescg 0.18 0.18 0.18)",
+					expect: [0.413588, 0.413588, 0.413588],
+				},
+			],
+		},
+		{
 			name: "ACEScc to Display P3",
 			data: {
 				toSpace: "p3",

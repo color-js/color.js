@@ -65,11 +65,11 @@ export default new RGBColorSpace({
 			if (val <= 0) {
 				return (Math.log2(ε) + 9.72) / 17.52; // -0.3584
 			}
-			else if (val < ε) {
+			else if (val < 2 * ε) {
 				return (Math.log2(ε + val * 0.5) + 9.72) / 17.52;
 			}
 			else {
-				// val >= ε
+				// val >= 2^-15, which encodes to the `low` of the decoding function
 				return (Math.log2(val) + 9.72) / 17.52;
 			}
 		});
