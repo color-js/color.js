@@ -17,6 +17,7 @@ import {
 	inGamut as inGamutFn,
 	toGamut as toGamutFn,
 	distance as distanceFn,
+	deltas as deltasFn,
 	equals as equalsFn,
 	get,
 	getAll as getAllFn,
@@ -41,6 +42,9 @@ import deltaEMethods, {
 	deltaEJz,
 	deltaEITP,
 	deltaEOK,
+	deltaEOK2,
+	deltaEHCT,
+	deltaEHelmlab,
 } from "./deltaE/index.js";
 import { range, Range, MixOptions, StepsOptions } from "./interpolation.js";
 import { getLuminance } from "./luminance.js";
@@ -109,6 +113,7 @@ declare namespace Color {
 	export const equals: ToColorNamespace<typeof equalsFn>;
 	export const inGamut: ToColorNamespace<typeof inGamutFn>;
 	export const distance: ToColorNamespace<typeof distanceFn>;
+	export const deltas: ToColorNamespace<typeof deltasFn>;
 	// `get` is defined below as a static method on the Class,
 	// and `toString` is intentionally not overridden for the namespace
 
@@ -191,6 +196,7 @@ declare class Color extends SpaceAccessors implements PlainColorObject {
 	equals: ToColorPrototype<typeof equalsFn>;
 	inGamut: ToColorPrototype<typeof inGamutFn>;
 	distance: ToColorPrototype<typeof distanceFn>;
+	deltas: ToColorPrototype<typeof deltasFn>;
 	toString: ToColorPrototype<typeof serialize>;
 
 	// Must be manually defined due to overloads
@@ -238,6 +244,9 @@ declare class Color extends SpaceAccessors implements PlainColorObject {
 	deltaEJz: ToColorPrototype<typeof deltaEJz>;
 	deltaEITP: ToColorPrototype<typeof deltaEITP>;
 	deltaEOK: ToColorPrototype<typeof deltaEOK>;
+	deltaEOK2: ToColorPrototype<typeof deltaEOK2>;
+	deltaEHCT: ToColorPrototype<typeof deltaEHCT>;
+	deltaEHelmlab: ToColorPrototype<typeof deltaEHelmlab>;
 
 	static deltaE: typeof deltaE;
 	static deltaE76: typeof deltaE76;
@@ -246,6 +255,9 @@ declare class Color extends SpaceAccessors implements PlainColorObject {
 	static deltaEJz: typeof deltaEJz;
 	static deltaEITP: typeof deltaEITP;
 	static deltaEOK: typeof deltaEOK;
+	static deltaEOK2: typeof deltaEOK2;
+	static deltaEHCT: typeof deltaEHCT;
+	static deltaEHelmlab: typeof deltaEHelmlab;
 	static deltaEMethods: typeof deltaEMethods;
 
 	// interpolation
