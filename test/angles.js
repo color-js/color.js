@@ -41,5 +41,15 @@ export default {
 			args: ["longer", [90, 90]],
 			expect: [90, 450],
 		},
+		{
+			name: "Raw and Undefined",
+			args: ["raw", [null, 120]],
+			expect: [120, 120],
+		},
+		{
+			name: "Raw and Undefined (second)",
+			args: ["raw", [120, null]],
+			expect: [120, 120],
+		},
 	],
 };
