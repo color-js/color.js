@@ -128,12 +128,14 @@ export default new ColorSpace({
 function LMStoICtCp (LMS) {
 	// apply the PQ EOTF
 	// we can't ever be dividing by zero because of the "1 +" in the denominator
+	// colors far outside of any RGB gamut have negative LMS, which keep their sign
 	let PQLMS = /** @type {Vector3} */ (
 		LMS.map(function (val) {
-			let num = c1 + c2 * (val / 10000) ** m1;
-			let denom = 1 + c3 * (val / 10000) ** m1;
+			let x = (Math.abs(val) / 10000) ** m1;
+			let num = c1 + c2 * x;
+			let denom = 1 + c3 * x;
 
-			return (num / denom) ** m2;
+			return (val < 0 ? -1 : 1) * (num / denom) ** m2;
 		})
 	);
 
@@ -152,9 +154,10 @@ function ICtCptoLMS (ICtCp) {
 	// From BT.2124-0 Annex 2 Conversion 3
 	let LMS = /** @type {Vector3} */ (
 		PQLMS.map(function (val) {
-			let num = Math.max(val ** im2 - c1, 0);
-			let denom = c2 - c3 * val ** im2;
-			return 10000 * (num / denom) ** im1;
+			let x = Math.abs(val) ** im2;
+			let num = Math.max(x - c1, 0);
+			let denom = c2 - c3 * x;
+			return (val < 0 ? -1 : 1) * 10000 * (num / denom) ** im1;
 		})
 	);
 
