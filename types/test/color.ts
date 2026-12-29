@@ -19,6 +19,10 @@ Color.get("srgb", [1, 2, 3], null); // $ExpectType Color
 // @ts-expect-error Parse options are not supported
 Color.get("red", {});
 
+Color.defaults.interpolationSpace = "oklch";
+Color.defaults.display_space = sRGB;
+Color.defaults.precision; // $ExpectType number
+
 const color = new Color("red");
 color.alpha; // $ExpectType number
 color.coords; // $ExpectType Coords
