@@ -214,8 +214,8 @@ declare class Color extends SpaceAccessors implements PlainColorObject {
 	 * ==========================================
 	 */
 	// chromaticity
-	uv: ToColorPrototype<typeof uv>;
-	xy: ToColorPrototype<typeof xy>;
+	get uv (): ReturnType<typeof uv>;
+	get xy (): ReturnType<typeof xy>;
 
 	// contrast
 	contrast: ToColorPrototype<typeof contrast>;
