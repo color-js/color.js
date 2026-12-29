@@ -33,6 +33,10 @@ const tests = {
 					args: ["oklab", [0.65, 0.2, 0.1]],
 					expect: "oklab(65% 0.2 0.1)",
 				},
+				{
+					args: ["lab-d65", [65, 20, 90]],
+					expect: "color(--lab-d65 65 20 90)",
+				},
 			],
 		},
 		{

@@ -67,7 +67,8 @@ export default new ColorSpace({
 	},
 
 	formats: {
-		"lab-d65": {
+		color: {
+			id: "--lab-d65",
 			coords: [
 				"<number> | <percentage>",
 				"<number> | <percentage>",
