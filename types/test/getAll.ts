@@ -22,3 +22,10 @@ new Color("red").getAll(); // $ExpectType Coords
 new Color("red").getAll({ space: "srgb" }); // $ExpectType Coords
 new Color("red").getAll({ space: "srgb", precision: 1 }); // $ExpectType Coords
 new Color("red").getAll({ precision: 1 }); // $ExpectType Coords
+new Color("red").getAll("srgb"); // $ExpectType Coords
+new Color("red").getAll(sRGB); // $ExpectType Coords
+
+Color.getAll("red"); // $ExpectType Coords
+Color.getAll("red", "srgb"); // $ExpectType Coords
+Color.getAll("red", sRGB); // $ExpectType Coords
+Color.getAll("red", { space: sRGB, precision: 1 }); // $ExpectType Coords

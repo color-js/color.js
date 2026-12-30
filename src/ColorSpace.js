@@ -188,7 +188,7 @@ export default class ColorSpace {
 	/**
 	 * Lookup a format in this color space
 	 * @param {string | object | Format} format - Format id if string. If object, it's converted to a `Format` object and returned.
-	 * @returns {Format}
+	 * @returns {Format | null | undefined} `null` if no format is provided, `undefined` if there is no format with the given id
 	 */
 	getFormat (format) {
 		if (!format) {

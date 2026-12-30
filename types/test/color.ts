@@ -13,7 +13,15 @@ new Color({ space: sRGB, coords: [1, 1, 1], alpha: null });
 new Color({ spaceId: "srgb", coords: [1, 2, 3], alpha: null });
 new Color("srgb", [1, 2, 3], null);
 
-Color.get("srgb", [1, 2, 3], null);
+Color.get("red"); // $ExpectType Color
+Color.get("srgb", [1, 2, 3]); // $ExpectType Color
+Color.get("srgb", [1, 2, 3], null); // $ExpectType Color
+// @ts-expect-error Parse options are not supported
+Color.get("red", {});
+
+Color.defaults.interpolationSpace = "oklch";
+Color.defaults.display_space = sRGB;
+Color.defaults.precision; // $ExpectType number
 
 const color = new Color("red");
 color.alpha; // $ExpectType number
