@@ -66,10 +66,11 @@ export function toPrecision (n, precision) {
 	if (n === 0) {
 		return 0;
 	}
-	let integer = ~~n;
 	let digits = 0;
-	if (integer && precision) {
-		digits = ~~Math.log10(Math.abs(integer)) + 1;
+	if (precision) {
+		// Digits before the decimal point; zero or negative when |n| < 1,
+		// so leading zeros after the decimal point are not counted as significant
+		digits = Math.floor(Math.log10(Math.abs(n))) + 1;
 	}
 	const multiplier = 10.0 ** (precision - digits);
 	return Math.floor(n * multiplier + 0.5) / multiplier;
